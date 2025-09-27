@@ -1,1 +1,12 @@
 <h2>Basic Branch - {{title}}</h2>
+<nav>
+  <ul style="list-style: none; padding: 0; margin: 0; display: flex; gap: 10px;">
+    <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+    <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+    <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+    <li><a routerLink="/edit-form" routerLinkActive="active">Edit Form</a></li>
+    <li><a routerLink="/idk" routerLinkActive="active">IDK</a></li>
+  </ul>
+</nav>
+<hr>
+<router-outlet></router-outlet>
