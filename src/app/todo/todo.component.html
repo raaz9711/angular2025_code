@@ -1,0 +1,14 @@
+   <input #t (keyup.enter)="add(t.value); t.value=''" placeholder="Add todo">
+    <select (change)="filter = $any($event.target).value;">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="done">Done</option>
+    </select>
+
+    <ul>
+      <li *ngFor="let todo of filtered()">
+        <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo.id)">
+        {{ todo.title }}
+        <button (click)="remove(todo.id)">x</button>
+      </li>
+    </ul>
