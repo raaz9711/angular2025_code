@@ -33,7 +33,7 @@ export class AppComponent {
       
       // We must create a *new* object reference to trigger OnPush component checks properly
       this.sharedData = { count: this.parentCounter }; 
-    }, 1000);
+    }, 10000);
   }
 
   incrementParentCounter() {

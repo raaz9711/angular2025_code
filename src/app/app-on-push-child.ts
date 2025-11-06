@@ -18,6 +18,6 @@ export class OnPushChildComponent {
 
   ngDoCheck() {
     this.checkedCount++;
-    console.log('🔴 OnPush child checked');
+    console.log('🔴 OnPush child checked', new Date());
   }
 }

@@ -17,6 +17,6 @@ export class DefaultChildComponent {
   // Angular calls this lifecycle hook whenever it runs change detection on this component
   ngDoCheck() {
     this.checkedCount++;
-    console.log('🔵 Default child checked');
+    console.log('🔵 Default child checked', new Date());
   }
 }
