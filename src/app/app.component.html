@@ -1,1 +1,27 @@
-<h2>Basic Branch - {{title}}</h2>
+<h1>Users from JSONPlaceholder</h1>
+    <!-- <button (click)="loadUsers()">Load Users</button>
+    <button (click)="cancel()">Cancel Request</button>
+
+    <ul *ngIf="users.length > 0">
+      <li *ngFor="let user of users">
+        {{ user.id }}: {{ user.name }} - {{ user.email }}
+      </li>
+    </ul>
+
+    
+
+    <div *ngIf="error" style="color: red;">{{ error }}</div> -->
+<button (click)="loadUsers()">Load Users</button>
+    <button (click)="cancel()">Cancel Request</button>
+
+    @if(users.length > 0) {
+      <h2>User List</h2>
+      <ul>
+        @for(user of users;track  user.id) {
+          <li>{{ user.id }}: {{ user.name }} - {{ user.email }}</li>
+        }
+      </ul>
+    }
+@if(error) {
+    <div style="color: red;">{{ error }}</div> 
+}
