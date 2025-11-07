@@ -16,7 +16,10 @@ export class ApiService {
   private apiUrl = 'https://jsonplaceholder.typicode.com/users';
 
   // Inject HttpClient service for making HTTP requests
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) { 
+    console.log('ApiService initialized');
+
+  }
 
   // Method to fetch all users
   // Returns an Observable of User array

@@ -11,7 +11,7 @@
     
 
     <div *ngIf="error" style="color: red;">{{ error }}</div> -->
-<button (click)="loadUsers()">Load Users</button>
+<!-- <button (click)="loadUsers()">Load Users</button>
     <button (click)="cancel()">Cancel Request</button>
 
     @if(users.length > 0) {
@@ -24,4 +24,18 @@
     }
 @if(error) {
     <div style="color: red;">{{ error }}</div> 
-}
+} -->
+
+<!-- app.component.html -->
+<app-card>
+  <!-- Default content (goes to <ng-content> without select) -->
+  <p>This is the main body content.</p>
+
+  <!-- Projected into [header] slot -->
+  <h3 header>Card Title</h3>
+
+  <!-- Projected into [footer] slot -->
+  <small footer>Created by Angular</small>
+</app-card>
+
+<app-parent>  </app-parent>

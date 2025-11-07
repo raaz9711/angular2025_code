@@ -4,23 +4,31 @@ import { Subscription } from 'rxjs';
 import { User } from './user';
 import { ApiService } from './api.service';
 import { NgFor, NgIf } from '@angular/common';
+import { LogService } from './log.service';
+import { MockLogService } from './mock-log.service';
+import { CardComponent } from './contentProject/child';
+import { ParentComponent } from "./contentProject/parent";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,NgIf,NgFor],
+  imports: [RouterOutlet, NgIf, NgFor, CardComponent, ParentComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
+  providers: [ { provide: LogService, useClass: MockLogService }]
 })
 export class AppComponent {
 users: User[] = [];
   error: string = '';
   private subscription: Subscription = new Subscription();
 
-  constructor(private userService: ApiService) {}
+  constructor(private userService: ApiService, private logService: LogService) {
+    console.log('AppComponent initialized', typeof this.userService);
+  }
 
   ngOnInit() {
     // Optional: load on init
     // this.loadUsers();
+    this.logService.Log('AppComponent OnInit executed');
   }
 
   loadUsers() {
